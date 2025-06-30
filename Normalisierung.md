@@ -43,4 +43,37 @@ Forderungen der 2NF nach Codd
 Tabelle muss bereits in 1NF sein
 Alle Nichtschlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein.
 Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
-...
+Für jedes Nichtschlüsselattribut wird die Frage gestellt: "Können Sie mir den Wert nennen, wenn ich nur einen Teil des zusammengesetzten Primärschlüssels gebe?"
+
+Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'Santana' gebe? Antwort: "Ja." --> Also hängt das Geburtsdatum nur vom Künstlernamen ab.
+
+Wenn die Antwort "Ja." ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
+
+CD-Sammlung (Künstlername, CDTitel Liedname)
+
+Künstler (Künstlername, Geburtsdatum)
+
+KünstlerCD (Künstlername, CDTitel, Label, LandKürzel, Land, Spieldauer)
+
+Forderungen der 3NF nach Codd
+Tabelle muss bereits in 2NF sein.
+Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den WErt eines anderen Nichtschlüsselattributs gebe?
+
+Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?
+
+3NF CD-Sammlung (_künstlername_, _CDTitel_, _liedname_)
+
+Künstler (_Künstlername_, _Geburtsdatum_)
+
+KünstlerCD (_Künstlername_, _CDTitel_, Label, Landkürzel, Land, Spieldauer)
+
+Land (_Landkürzel_, Land)
+Label (_Label_, Landkürzel)
+
+
+
+Die Tabelle CD-Sammlung hat keine NS- Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in 2 NF ist.
+Die Tabelle Künstler hat nur ein NS- Attribut. Also ist die Tabelle automatisch in 3NF sobald sie in 2NF ist.
+
+ 
